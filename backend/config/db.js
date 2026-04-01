@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(
-      "mongodb://test:test123@ac-7iombuj-shard-00-00.cbo0vby.mongodb.net:27017,ac-7iombuj-shard-00-01.cbo0vby.mongodb.net:27017,ac-7iombuj-shard-00-02.cbo0vby.mongodb.net:27017/?ssl=true&replicaSet=atlas-ccirwp-shard-0&authSource=admin&retryWrites=true&w=majority"
-    );
+    await mongoose.connect(process.env.MONGO_URI);
 
     console.log("MongoDB Connected");
   } catch (error) {
